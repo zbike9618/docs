@@ -97,6 +97,7 @@ vitepress build（config.mts を読むところ）
 ```
 
 - 取れなかったときは前に取ったものを使う。それも無いときは wiki のページに「読み込めませんでした」と出るだけで、**サイトのビルドは止めない**（build.sh は変えていない）。
+- GitHub には **IPv4 だけで、1つのリポジトリにつき1回**つなぐ（`git fetch --ipv4`、partial clone は使わない）。本番 CT111 の DNS（8.8.8.8）は AAAA の問い合わせに答えず、ふつうにつなぐと1回 5 秒以上待たされるため（2026-11-29 に測った: IPv4 だけ 0.7〜1.8 秒、ふつう 5.7〜15 秒）。
 - BP を更新しただけでは作り直さない。docs の push・管理画面での保存・1日1回のどれかのビルドで最新になる。
 - 載せないもの・名前の直し・コマンドの説明の言い換えは `docs/wiki/data/overrides.json`。
 - バニラの物の日本語名は `docs/wiki/data/vanilla-names.json`。BP に新しいバニラの物が増えて名前が出ないときは、BDS の `resource_packs/vanilla/texts/ja_JP.lang` を手元に写して `node docs/.vitepress/wiki/make-vanilla-names.mjs <ja_JP.lang>` を流す（lang を丸ごとリポジトリに入れないため、使っている分だけを取り出す）。機械で当たらなかったものは overrides.json の `names` に書く。
