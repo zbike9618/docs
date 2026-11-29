@@ -7,6 +7,9 @@ const route = useRoute()
 const section = computed(() => {
   const path = route.path
 
+  if (path.startsWith('/wiki')) {
+    return { label: 'FIELD MANUAL', text: 'アイテム・職業・数字を、サーバーのアドオンからまとめた図鑑' }
+  }
   if (path.startsWith('/guide/')) {
     return { label: 'PLAYER HANDBOOK', text: 'この世界で生き、国を育てるための公式ガイド' }
   }

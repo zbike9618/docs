@@ -1,8 +1,16 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig, type HeadConfig } from 'vitepress'
 import { BASE, SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, DISCORD_URL, YOUTUBE_URL } from '../data/site.js'
 import { fetchList } from '../data/api.js'
+import { prepareWiki } from './wiki/index.mjs'
 
 const basePathes = BASE
+
+// wiki の図鑑を、BP・RP から作る（ビルドでは毎回最新を取る。開発サーバーでは10分以内に取ったものを使う）
+prepareWiki({
+  docsDir: fileURLToPath(new URL('..', import.meta.url)),
+  refresh: process.argv.includes('build')
+})
 
 // トップページのタイトル（それ以外のページは「ページ名 | 建国鯖」）
 const SITE_TITLE = '【マイクラ統合版】建国鯖 - 戦争・国家・経済システム搭載サーバー'
@@ -10,7 +18,8 @@ const SITE_TITLE = '【マイクラ統合版】建国鯖 - 戦争・国家・経
 // 記事ページ（news/[id].md・blog/[id].md）の種類ごとの表示名と一覧ページ
 const SECTIONS: Record<string, { label: string; path: string }> = {
   news: { label: 'お知らせ', path: '/news' },
-  blog: { label: 'ブログ', path: '/blog' }
+  blog: { label: 'ブログ', path: '/blog' },
+  wiki: { label: 'アイテム図鑑', path: '/wiki/items' }
 }
 
 // 'news.md' → '/news'、'index.md' → '/'、'banlist/index.md' → '/banlist/'
@@ -100,6 +109,8 @@ export default defineConfig({
     const url = SITE_URL + path
     const params = pageData.params
     const section = params?.kind ? SECTIONS[params.kind] : undefined
+    // 図鑑のページは記事（日付のある文章）ではないので、パンくずだけ付けて記事の情報は付けない
+    const isArticle = !!section && params.kind !== 'wiki'
     const isHome = path === '/'
     const ogTitle = isHome ? SITE_TITLE : pageData.title || title
     const image: string = params?.image || DEFAULT_OG_IMAGE
@@ -108,7 +119,7 @@ export default defineConfig({
       ['link', { rel: 'canonical', href: url }],
       ['meta', { property: 'og:site_name', content: SITE_NAME }],
       ['meta', { property: 'og:locale', content: 'ja_JP' }],
-      ['meta', { property: 'og:type', content: section ? 'article' : 'website' }],
+      ['meta', { property: 'og:type', content: isArticle ? 'article' : 'website' }],
       ['meta', { property: 'og:url', content: url }],
       ['meta', { property: 'og:title', content: ogTitle }],
       ['meta', { property: 'og:description', content: description }],
@@ -140,7 +151,7 @@ export default defineConfig({
       }))
     }
 
-    if (section) {
+    if (isArticle) {
       const published = params.createdAt || params.isoDate || undefined
       const modified = params.updatedAt || published
       if (published) head.push(['meta', { property: 'article:published_time', content: published }])
@@ -184,6 +195,7 @@ export default defineConfig({
           { text: 'ルール', link: '/guide/rules' }
         ]
       },
+      { text: 'wiki', link: '/wiki/', activeMatch: '^/wiki/' },
       {
         text: 'サーバー状況',
         items: [
@@ -193,6 +205,30 @@ export default defineConfig({
         ]
       }
     ],
+    // wiki のページだけ左に目次を出す
+    sidebar: {
+      '/wiki/': [
+        {
+          text: '建国鯖 wiki',
+          link: '/wiki/',
+          items: [
+            { text: 'アイテム図鑑', link: '/wiki/items' },
+            { text: '職業と報酬', link: '/wiki/jobs' },
+            { text: 'ショップの値段', link: '/wiki/shop' },
+            { text: '数字で見る建国鯖', link: '/wiki/numbers' },
+            { text: 'コマンド一覧', link: '/wiki/commands' },
+            { text: '持ち込み禁止のアイテム', link: '/wiki/prohibited' }
+          ]
+        },
+        {
+          text: 'ガイド',
+          items: [
+            { text: '遊び方ガイド', link: '/guide/start' },
+            { text: 'ルール', link: '/guide/rules' }
+          ]
+        }
+      ]
+    },
     socialLinks: [
       { icon: 'discord', link: DISCORD_URL, ariaLabel: 'Discord' },
       { icon: 'youtube', link: YOUTUBE_URL, ariaLabel: 'YouTube' }

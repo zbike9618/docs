@@ -82,6 +82,28 @@ ln -sfn /var/www/site/releases/<戻したいもの> /var/www/site/current.new &&
 ```
 戻したあと、次のビルドで最新に戻る。止めたいときは `systemctl stop site-build.timer site-build.path`。
 
+## wiki の図鑑（/wiki/）
+
+wiki の図鑑・表は、ビルドのたびに**サーバーに入っているアドオンから自動で作る**。手で書くページではない。
+
+```
+vitepress build（config.mts を読むところ）
+  └ docs/.vitepress/wiki/index.mjs
+      ├ sources.mjs  : 3つのリポジトリを GitHub から浅く取る（必要なフォルダだけ）
+      │                CountryWars_BP（server）・CountryWars_RP（main）・server_system_kenkoku（main）
+      │                → docs/.vitepress/cache/wiki-src/
+      └ generate.mjs : 図鑑のデータ → docs/.vitepress/cache/wiki/wiki.json
+                       アイコン（RP のテクスチャ）→ docs/public/wiki/icons/
+```
+
+- 取れなかったときは前に取ったものを使う。それも無いときは wiki のページに「読み込めませんでした」と出るだけで、**サイトのビルドは止めない**（build.sh は変えていない）。
+- BP を更新しただけでは作り直さない。docs の push・管理画面での保存・1日1回のどれかのビルドで最新になる。
+- 載せないもの・名前の直し・コマンドの説明の言い換えは `docs/wiki/data/overrides.json`。
+- バニラの物の日本語名は `docs/wiki/data/vanilla-names.json`。BP に新しいバニラの物が増えて名前が出ないときは、BDS の `resource_packs/vanilla/texts/ja_JP.lang` を手元に写して `node docs/.vitepress/wiki/make-vanilla-names.mjs <ja_JP.lang>` を流す（lang を丸ごとリポジトリに入れないため、使っている分だけを取り出す）。機械で当たらなかったものは overrides.json の `names` に書く。
+- 手元で、取ってきたものではなく手元のフォルダを使うときは `WIKI_BP_DIR` / `WIKI_RP_DIR` / `WIKI_KENKOKU_DIR`。図鑑を作らないときは `WIKI=0`。
+- ビルドのログに `[wiki] 図鑑を作りました: アイテム … / レシピ …` が出る。名前が分からない物や、読めなかったファイルもここに出る。
+- 職業の報酬は、BP の `jobs.js` と同じ当て方で「実際にもらえる額」を計算して出す（壊したときの判定が部分一致の間は、表の上の行が勝つ）。
+
 ## つまずいたとき
 
 | 症状 | 原因と対処 |
@@ -91,9 +113,12 @@ ln -sfn /var/www/site/releases/<戻したいもの> /var/www/site/current.new &&
 | 「API の取得に失敗」 | gozakura-api が落ちている。`systemctl status gozakura-api` |
 | `npm ci` が失敗 | ネットワークか `package-lock.json` の不整合。`journalctl -u site-build` のエラーを見る |
 | メモリ不足で落ちる | `MemoryMax` 超過。`NODE_OPTIONS` を下げるか、`/etc/systemd/system/site-build.service` の `MemoryMax` を見直す |
+| wiki に「読み込めませんでした」 | `journalctl -u site-build` の `[wiki]` の行を見る。GitHub に届かないときは `docs/.vitepress/cache/wiki-src/` に前のものがあれば使われる |
+| wiki の図鑑が古い | BP の更新だけでは作り直さない。`FORCE=1` で1回ビルドする |
 
 ## 注意
 
 - `build.sh` を更新したら `install.sh` を再実行する（`/opt/site-build/build.sh` はコピー）。
 - ビルドは docs の `main`（staging は `feature/web-platform`）のコードを実行する。push できる人 = 本番で動くコードを決められる人。
+- wiki の図鑑のために、BP と kenkoku の設定ファイル（`config.js`・`jobs_config.js`・`shop_config.js`）もビルドの中で読む。データだけのファイルなので、`import` や `process` などが書かれていたら読まない。vm の中で1秒の時間制限つきで評価するが、vm は安全の仕切りではない（BP の `server` に入れられる人も、ビルドで動くものに関われる）。
 - 本番 CT111（1 コア / 1GB）の LXC で、`MemoryMax` / `CPUQuota` が効くかは導入時に確認する。
