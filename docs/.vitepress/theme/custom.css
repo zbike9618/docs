@@ -397,7 +397,12 @@ html { scroll-behavior: smooth; }
   .VPDoc .vp-doc h1 { font-size: 34px; }
   .VPDoc .vp-doc h2 { margin-top: 44px; font-size: 23px; }
   .VPDoc .vp-doc table { display: block; }
+  /* wiki の表は2列なので、スマホでも横に流さず、見出しを折り返して画面に収める */
+  .VPDoc .vp-doc table.wk-table,
+  .VPDoc .vp-doc table.wk-stats { display: table; }
 }
+.VPDoc .vp-doc table.wk-table th,
+.VPDoc .vp-doc table.wk-stats th { white-space: normal; }
 
 /* --------------------------------------------------------------------------
    Explicit light / dark color modes

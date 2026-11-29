@@ -6,3 +6,5 @@ docs/.vitepress/news.json
 docs/.vitepress/cache/deps/_metadata.json
 docs/.vitepress/cache/deps/@theme_index.js
 docs/.vitepress/dist
+# wiki の図鑑（ビルドのときに BP・RP から作る。docs/.vitepress/wiki/）
+docs/public/wiki/
