@@ -65,7 +65,7 @@ const getStatus = (p) => {
 
   const exp = new Date(p.expiry)
   const now = new Date()
-  
+
   if (exp > now) {
     return '執行中'
   } else {
@@ -73,28 +73,37 @@ const getStatus = (p) => {
   }
 }
 
-// 残り時間の計算
-const getRemainingTime = (p) => {
-  if (p.type === 'シーズンBAN') return p.season
-  if (p.endedAt) return `解除済み (${formatDate(p.endedAt)})`
-  if (!p.expiry) return '永久 (なし)'
-  
-  const exp = new Date(p.expiry)
-  const now = new Date()
-  const diff = exp - now
-  
-  if (diff <= 0) return '解除済み'
-  
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24))
-  const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))
-  const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))
-  
-  let timeStr = 'あと '
-  if (days > 0) timeStr += `${days}日 `
-  if (hours > 0 || days > 0) timeStr += `${hours}時間 `
-  timeStr += `${minutes}分`
-  
-  return `${formatDate(p.expiry)} (${timeStr})`
+const DAY = 1000 * 60 * 60 * 24
+const HOUR = 1000 * 60 * 60
+const MINUTE = 1000 * 60
+
+// 「あと〜」の表記。日があるときは分を省く
+const formatLeft = (diff) => {
+  const days = Math.floor(diff / DAY)
+  const hours = Math.floor((diff % DAY) / HOUR)
+  const minutes = Math.floor((diff % HOUR) / MINUTE)
+  if (days > 0) return `あと ${days}日${hours > 0 ? ` ${hours}時間` : ''}`
+  if (hours > 0) return `あと ${hours}時間 ${minutes}分`
+  return `あと ${Math.max(minutes, 1)}分`
+}
+
+// 解除までの表示（大きい文字の main と、小さい文字の sub）
+const getRemaining = (p) => {
+  if (p.type === 'シーズンBAN') {
+    return getStatus(p) === '執行中'
+      ? { main: p.season, sub: 'シーズン終了まで', tone: 'long' }
+      : { main: '解除済み', sub: p.season, tone: 'done' }
+  }
+  if (p.endedAt) return { main: '解除済み', sub: `${formatDate(p.endedAt)} に解除`, tone: 'done' }
+  if (!p.expiry) return { main: '永久', sub: '解除予定なし', tone: 'long' }
+
+  const diff = new Date(p.expiry) - new Date()
+  if (diff <= 0) return { main: '解除済み', sub: `${formatDate(p.expiry)} に解除`, tone: 'done' }
+  return {
+    main: formatLeft(diff),
+    sub: `${formatDate(p.expiry)} 解除予定`,
+    tone: diff < DAY ? 'soon' : 'normal',
+  }
 }
 
 // 並び順のキー: 執行中で期限のあるもの（解除までが短い順）→ 執行中で期限のないもの（シーズンBAN・永久）→ 解除済み
@@ -104,8 +113,8 @@ const sortRank = (p) => {
   return [0, new Date(p.expiry).getTime()]
 }
 
-const displayPunishments = computed(() => {
-  const sorted = [...punishmentData.value].sort((a, b) => {
+const sortedPunishments = computed(() =>
+  [...punishmentData.value].sort((a, b) => {
     const [ra, ta] = sortRank(a)
     const [rb, tb] = sortRank(b)
     if (ra !== rb) return ra - rb
@@ -113,14 +122,14 @@ const displayPunishments = computed(() => {
     // 同じ区分の中では、処罰した日が新しい順
     return b.sortKey - a.sortKey
   })
+)
 
-  if (showAll.value) {
-    return sorted
-  }
+// 初期表示は上から5件（解除が近いものから）
+const displayPunishments = computed(() =>
+  showAll.value ? sortedPunishments.value : sortedPunishments.value.slice(0, 5)
+)
 
-  // 初期表示は上から5件（解除が近いものから）
-  return sorted.slice(0, 5)
-})
+const activeCount = computed(() => punishmentData.value.filter((p) => getStatus(p) === '執行中').length)
 
 const toggleShowAll = () => {
   showAll.value = !showAll.value
@@ -128,91 +137,332 @@ const toggleShowAll = () => {
 </script>
 
 <template>
-  <div class="punishment-table-container">
+  <div class="punishment">
     <p v-if="loading" class="notice">読み込み中...</p>
     <p v-else-if="error" class="notice">処罰履歴を取得できませんでした。時間をおいて再度お試しください。</p>
     <p v-else-if="punishmentData.length === 0" class="notice">現在、処罰履歴はありません。</p>
-    <table v-if="punishmentData.length > 0">
-      <thead>
-        <tr>
-          <th>日付</th>
-          <th>プレイヤー</th>
-          <th>理由</th>
-          <th>種類</th>
-          <th>BAN解除まで</th>
-          <th>ステータス</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="p in displayPunishments" :key="p.id">
-          <td>{{ p.date }}</td>
-          <td class="player-name">{{ p.player }}</td>
-          <td>{{ p.reason }}</td>
-          <td>{{ p.type }}</td>
-          <td>{{ getRemainingTime(p) }}</td>
-          <td :class="['status', getStatus(p) === '執行中' ? 'active' : 'inactive']">
-            {{ getStatus(p) }}
-          </td>
-        </tr>
-      </tbody>
-    </table>
-    <div class="button-container" v-if="punishmentData.length > 5">
-      <button class="toggle-button" @click="toggleShowAll">
-        {{ showAll ? '表示を減らす' : 'すべての履歴を見る' }}
-      </button>
-    </div>
+
+    <template v-if="punishmentData.length > 0">
+      <div class="summary">
+        <span class="summary-item"><span class="dot active"></span>執行中 <b>{{ activeCount }}</b> 件</span>
+        <span class="summary-item muted">全 {{ punishmentData.length }} 件・解除が近い順</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-player">プレイヤー</th>
+              <th class="col-reason">理由</th>
+              <th class="col-left">解除まで</th>
+              <th class="col-status">状態</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="p in displayPunishments"
+              :key="p.id"
+              :class="{ ended: getStatus(p) !== '執行中' }"
+            >
+              <td class="col-player">
+                <span class="player">{{ p.player }}</span>
+                <span class="meta">
+                  <span class="type">{{ p.type }}</span>
+                  <span v-if="p.date && p.date !== '-'" class="date">{{ p.date }}</span>
+                </span>
+              </td>
+              <td class="col-reason">
+                <span class="reason">{{ p.reason || '—' }}</span>
+              </td>
+              <td class="col-left">
+                <span :class="['left-main', getRemaining(p).tone]">{{ getRemaining(p).main }}</span>
+                <span class="left-sub">{{ getRemaining(p).sub }}</span>
+              </td>
+              <td class="col-status">
+                <span :class="['pill', getStatus(p) === '執行中' ? 'active' : 'inactive']">
+                  {{ getStatus(p) }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="button-container" v-if="punishmentData.length > 5">
+        <button class="toggle-button" @click="toggleShowAll">
+          {{ showAll ? '表示を減らす' : `すべて表示（残り ${punishmentData.length - 5} 件）` }}
+        </button>
+      </div>
+    </template>
   </div>
 </template>
 
 <style scoped>
-.punishment-table-container {
-  overflow-x: auto;
+.punishment {
+  --pl-active: #e5484d;
+  --pl-active-bg: rgba(229, 72, 77, 0.12);
   margin: 20px 0;
 }
 .notice {
   color: var(--vp-c-text-2);
 }
-table {
-  width: 100%;
-  border-collapse: collapse;
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--vp-c-text-1);
 }
-th, td {
-  padding: 12px;
+.summary-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.summary-item b {
+  font-variant-numeric: tabular-nums;
+}
+.summary-item.muted {
+  color: var(--vp-c-text-2);
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--vp-c-text-3);
+}
+.dot.active {
+  background: var(--pl-active);
+}
+
+.table-wrap {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--vp-c-bg);
+}
+
+/* VitePress の .vp-doc の table の既定（display:block・枠線・縞模様）を打ち消す */
+.table-wrap table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.table-wrap tr {
+  background: transparent;
+  border: 0;
+}
+.table-wrap th,
+.table-wrap td {
+  border: 0;
+  padding: 14px 16px;
   text-align: left;
+  vertical-align: middle;
+}
+.table-wrap thead th {
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding-top: 10px;
+  padding-bottom: 10px;
   border-bottom: 1px solid var(--vp-c-divider);
   white-space: nowrap;
 }
-th {
-  background-color: var(--vp-c-bg-soft);
-  font-weight: bold;
+/* theme の custom.css の td の背景（白・偶数行の縞）を打ち消す。行の背景は tr で塗る */
+.punishment .table-wrap tbody tr td {
+  background: transparent;
+  color: inherit;
 }
-.player-name {
-  font-weight: bold;
-  color: var(--vp-c-brand);
+.table-wrap tbody tr + tr td {
+  border-top: 1px solid var(--vp-c-divider);
 }
-.status.active {
-  color: #ef4444;
-  font-weight: bold;
+.table-wrap tbody tr {
+  transition: background-color 0.15s;
 }
-.status.inactive {
-  color: #6b7280;
+.table-wrap tbody tr:hover {
+  background: var(--vp-c-bg-soft);
 }
+
+.col-player {
+  width: 26%;
+}
+.col-left {
+  width: 24%;
+  white-space: nowrap;
+}
+.col-status {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right !important;
+}
+
+.player {
+  display: block;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+  word-break: break-all;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--vp-c-text-3);
+}
+.type {
+  padding: 1px 6px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 4px;
+  color: var(--vp-c-text-2);
+  font-weight: 600;
+  line-height: 1.5;
+}
+.reason {
+  color: var(--vp-c-text-1);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.left-main {
+  display: block;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--vp-c-text-1);
+}
+.left-main.soon {
+  color: var(--vp-c-brand-1);
+}
+.left-main.long {
+  color: var(--pl-active);
+}
+.left-main.done {
+  color: var(--vp-c-text-3);
+  font-weight: 600;
+}
+.left-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--vp-c-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.pill.active {
+  color: var(--pl-active);
+  background: var(--pl-active-bg);
+}
+.pill.inactive {
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-default-soft);
+}
+
+tr.ended .player,
+tr.ended .reason {
+  color: var(--vp-c-text-2);
+}
+
 .button-container {
-  margin-top: 16px;
+  margin-top: 14px;
   text-align: center;
 }
 .toggle-button {
-  padding: 8px 16px;
-  background-color: var(--vp-c-brand-1);
-  color: white;
-  border-radius: 8px;
-  font-weight: bold;
-  transition: all 0.2s;
-  border: none;
+  padding: 8px 18px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
 }
 .toggle-button:hover {
-  opacity: 0.9;
-  transform: translateY(-1px);
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
+/* スマホ: 1件ずつのカードにする */
+@media (max-width: 640px) {
+  .table-wrap {
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+    background: transparent;
+  }
+  .table-wrap thead {
+    display: none;
+  }
+  .table-wrap table,
+  .table-wrap tbody {
+    display: block;
+  }
+  .table-wrap tbody tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'player status'
+      'reason reason'
+      'left left';
+    gap: 8px 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 12px;
+    background: var(--vp-c-bg);
+  }
+  .table-wrap tbody tr:hover {
+    background: var(--vp-c-bg);
+  }
+  .table-wrap tbody tr + tr td {
+    border-top: 0;
+  }
+  .table-wrap td {
+    display: block;
+    width: auto !important;
+    padding: 0;
+  }
+  .table-wrap td.col-player { grid-area: player; }
+  .table-wrap td.col-reason { grid-area: reason; }
+  .table-wrap td.col-status { grid-area: status; align-self: start; }
+  .table-wrap td.col-left {
+    grid-area: left;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--vp-c-divider);
+    white-space: normal;
+  }
+  .left-main,
+  .left-sub {
+    display: inline;
+    margin: 0;
+  }
 }
 </style>
