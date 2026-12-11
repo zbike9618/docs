@@ -1,5 +1,7 @@
 ---
 title: コマンド一覧
+# 下の <style> はビルドすると全ページに読み込まれるので、このページの .Layout に付くクラスで絞る
+pageClass: page-commands
 description: 建国鯖（CountryWars）で使えるコマンドの一覧です。お金の確認など、ゲームの進行に役立つコマンドを紹介します。
 ---
 
@@ -71,21 +73,21 @@ CountryWars内で使用できるコマンドの一覧です。
 
 <style>
 /* スマホなどの細い画面でテーブルの文字が縦に1文字ずつ改行されるのを防ぐ設定 */
-.vp-doc table th:nth-child(1), .vp-doc table td:nth-child(1),
-.vp-doc table th:nth-child(2), .vp-doc table td:nth-child(2),
-.vp-doc table th:nth-child(4), .vp-doc table td:nth-child(4) {
+.page-commands .vp-doc table th:nth-child(1), .page-commands .vp-doc table td:nth-child(1),
+.page-commands .vp-doc table th:nth-child(2), .page-commands .vp-doc table td:nth-child(2),
+.page-commands .vp-doc table th:nth-child(4), .page-commands .vp-doc table td:nth-child(4) {
   white-space: nowrap; /* コマンド、タイトル、簡略化 カウンムは途中で改行しない */
 }
 
 /* 説明文のカラムは最低限の幅を確保して読みやすくする */
-.vp-doc table th:nth-child(3), .vp-doc table td:nth-child(3) {
+.page-commands .vp-doc table th:nth-child(3), .page-commands .vp-doc table td:nth-child(3) {
   min-width: 15vw; /* 画面幅に対して最低でも15%の幅を確保 */
   word-break: normal; /* 不自然な場所での改行を防ぐ */
 }
 
-/* テーブル全体を横スクロールしやすくする（念のため） */
-.vp-doc table {
-  display: block;
+/* テーブル全体を横スクロールしやすくする（念のため）。
+   display: block は theme の custom.css の display: table に負けて効いていなかったので書かない（書くと今の見た目が変わる） */
+.page-commands .vp-doc table {
   overflow-x: auto;
   white-space: nowrap;
 }
