@@ -43,7 +43,7 @@
   },
   "category": {},
   "notes": {},
-  "hiddenCommands": ["servertransfer", "nopermission"],
+  "hiddenCommands": ["servertransfer", "nopermission", "permission"],
   "commandDescriptions": {
     "selfkill": "自分を倒してリスポーンする",
     "tweakeroosetting": "Tweakeroo（便利機能）の設定を開く"
