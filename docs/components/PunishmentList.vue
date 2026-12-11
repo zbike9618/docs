@@ -201,7 +201,12 @@ const toggleShowAll = () => {
 .punishment {
   --pl-active: #e5484d;
   --pl-active-bg: rgba(229, 72, 77, 0.12);
+  /* 表の地の色。theme の custom.css の td（ライト #fff・ダーク #101d2d）に合わせる */
+  --pl-surface: #fff;
   margin: 20px 0;
+}
+html.dark .punishment {
+  --pl-surface: #101d2d;
 }
 .notice {
   color: var(--vp-c-text-2);
@@ -241,12 +246,14 @@ const toggleShowAll = () => {
   border: 1px solid var(--vp-c-divider);
   border-radius: 12px;
   overflow: hidden;
-  background: var(--vp-c-bg);
+  background: var(--pl-surface);
 }
 
 /* VitePress の .vp-doc の table の既定（display:block・枠線・縞模様）を打ち消す */
-.table-wrap table {
+/* 列の幅を決め打ちにして、表が枠より広くならないようにする（auto だと幅の狭い画面で 状態 の列がはみ出した） */
+.punishment.punishment .table-wrap table {
   display: table;
+  table-layout: fixed;
   width: 100%;
   margin: 0;
   border-collapse: collapse;
@@ -256,14 +263,16 @@ const toggleShowAll = () => {
   background: transparent;
   border: 0;
 }
-.table-wrap th,
-.table-wrap td {
+/* theme の custom.css（狭い画面の td の min-width: 120px・padding）より強くする */
+.punishment.punishment .table-wrap th,
+.punishment.punishment .table-wrap td {
+  min-width: 0;
   border: 0;
   padding: 14px 16px;
   text-align: left;
   vertical-align: middle;
 }
-.table-wrap thead th {
+.punishment.punishment .table-wrap thead th {
   background: var(--vp-c-bg-soft);
   color: var(--vp-c-text-2);
   font-size: 12px;
@@ -274,12 +283,12 @@ const toggleShowAll = () => {
   border-bottom: 1px solid var(--vp-c-divider);
   white-space: nowrap;
 }
-/* theme の custom.css の td の背景（白・偶数行の縞）を打ち消す。行の背景は tr で塗る */
-.punishment .table-wrap tbody tr td {
+/* theme の custom.css の td の背景（偶数行の縞）を打ち消す。ダークの指定（.dark .VPDoc .vp-doc tr:nth-child(even) td）より強くするため .punishment を2回書く */
+.punishment.punishment .table-wrap tbody tr td {
   background: transparent;
   color: inherit;
 }
-.table-wrap tbody tr + tr td {
+.punishment.punishment .table-wrap tbody tr + tr td {
   border-top: 1px solid var(--vp-c-divider);
 }
 .table-wrap tbody tr {
@@ -289,17 +298,19 @@ const toggleShowAll = () => {
   background: var(--vp-c-bg-soft);
 }
 
+/* 理由の列は残りの幅を使う */
 .col-player {
-  width: 26%;
+  width: 30%;
 }
 .col-left {
-  width: 24%;
-  white-space: nowrap;
+  width: 190px;
 }
 .col-status {
-  width: 1%;
+  width: 100px;
   white-space: nowrap;
-  text-align: right !important;
+}
+.punishment.punishment .table-wrap .col-status {
+  text-align: right;
 }
 
 .player {
@@ -417,7 +428,7 @@ tr.ended .reason {
   .table-wrap thead {
     display: none;
   }
-  .table-wrap table,
+  .punishment.punishment .table-wrap table,
   .table-wrap tbody {
     display: block;
   }
@@ -433,23 +444,23 @@ tr.ended .reason {
     margin-bottom: 10px;
     border: 1px solid var(--vp-c-divider);
     border-radius: 12px;
-    background: var(--vp-c-bg);
+    background: var(--pl-surface);
   }
   .table-wrap tbody tr:hover {
-    background: var(--vp-c-bg);
+    background: var(--pl-surface);
   }
-  .table-wrap tbody tr + tr td {
+  .punishment.punishment .table-wrap tbody tr + tr td {
     border-top: 0;
   }
-  .table-wrap td {
+  .punishment.punishment .table-wrap td {
     display: block;
-    width: auto !important;
+    width: auto;
     padding: 0;
   }
   .table-wrap td.col-player { grid-area: player; }
   .table-wrap td.col-reason { grid-area: reason; }
   .table-wrap td.col-status { grid-area: status; align-self: start; }
-  .table-wrap td.col-left {
+  .punishment.punishment .table-wrap td.col-left {
     grid-area: left;
     display: flex;
     flex-wrap: wrap;
