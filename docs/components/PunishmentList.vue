@@ -263,10 +263,13 @@ html.dark .punishment {
   background: transparent;
   border: 0;
 }
-/* theme の custom.css（狭い画面の td の min-width: 120px・padding）より強くする */
+/* theme の custom.css（狭い画面の td の min-width: 120px・padding）より強くする。
+   white-space は guide/commands.md の <style>（.vp-doc table td:nth-child(1)(2)(4) を nowrap）が
+   本番では全ページに効くので、ここで戻す */
 .punishment.punishment .table-wrap th,
 .punishment.punishment .table-wrap td {
   min-width: 0;
+  white-space: normal;
   border: 0;
   padding: 14px 16px;
   text-align: left;
@@ -311,6 +314,7 @@ html.dark .punishment {
 }
 .punishment.punishment .table-wrap .col-status {
   text-align: right;
+  white-space: nowrap;
 }
 
 .player {
