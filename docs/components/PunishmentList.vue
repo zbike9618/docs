@@ -97,16 +97,28 @@ const getRemainingTime = (p) => {
   return `${formatDate(p.expiry)} (${timeStr})`
 }
 
+// 並び順のキー: 執行中で期限のあるもの（解除までが短い順）→ 執行中で期限のないもの（シーズンBAN・永久）→ 解除済み
+const sortRank = (p) => {
+  if (getStatus(p) !== '執行中') return [2, 0]
+  if (p.type === 'シーズンBAN' || !p.expiry) return [1, 0]
+  return [0, new Date(p.expiry).getTime()]
+}
+
 const displayPunishments = computed(() => {
-  // 日時を元に動的にソート・フィルタリングする場合などに備え、
-  // ここでステータス判定を含めてソート
-  const sorted = [...punishmentData.value].sort((a, b) => b.sortKey - a.sortKey)
+  const sorted = [...punishmentData.value].sort((a, b) => {
+    const [ra, ta] = sortRank(a)
+    const [rb, tb] = sortRank(b)
+    if (ra !== rb) return ra - rb
+    if (ta !== tb) return ta - tb
+    // 同じ区分の中では、処罰した日が新しい順
+    return b.sortKey - a.sortKey
+  })
 
   if (showAll.value) {
     return sorted
   }
 
-  // 初期表示は最新の5件
+  // 初期表示は上から5件（解除が近いものから）
   return sorted.slice(0, 5)
 })
 
