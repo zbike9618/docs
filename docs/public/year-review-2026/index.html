@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>建国鯖 2026年まとめ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--hue:232;--ink:#f5f7ff;--muted:#b9c0da}
+@property --hue{syntax:'<number>';inherits:true;initial-value:232}
+html{scroll-behavior:smooth}
+body{min-height:100vh;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI",sans-serif;line-height:1.7;overflow-x:hidden;
+ background:radial-gradient(ellipse at 50% 0%,hsl(var(--hue) 65% 24%),transparent 70%) fixed,hsl(var(--hue) 45% 7%);transition:--hue 1s ease}
+ul,ol{list-style:none}
+#bar{position:fixed;left:0;top:0;height:4px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#4fe0e6,#f4b740,#ff6b9a);z-index:9}
+.wrap{width:min(100% - 32px,880px);margin:0 auto;position:relative}
+.scene{padding:96px 0;overflow:hidden}
+.full{min-height:100vh;min-height:100svh;display:flex;align-items:center}
+.center{text-align:center}
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden}
+#rain{position:absolute;inset:0;width:100%;height:100%}
+h1{font-size:clamp(2.5rem,10vw,6rem);line-height:1.2;text-shadow:0 6px 0 rgba(0,0,0,.35)}
+h2{font-size:clamp(1.8rem,6vw,3.2rem);line-height:1.3;margin-bottom:36px}
+.kicker{color:#ffd66b;font-weight:800;letter-spacing:.12em;margin-bottom:8px}
+.lead{font-size:clamp(1rem,3vw,1.35rem);color:var(--muted);margin-top:14px}
+.range{display:inline-block;margin-top:22px;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:4px 18px}
+.giant{font-size:clamp(3.3rem,15vw,9.5rem);font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap;
+ background:linear-gradient(100deg,#fff 20%,#ffd66b 40%,#fff 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.giant small{font-size:.28em;margin-left:.2em;color:var(--ink)}
+.giant.mid{font-size:clamp(3rem,12vw,7rem)}
+.note{color:var(--muted);font-size:.85rem;margin-top:22px}
+
+/* hero */
+.ch{display:inline-block}
+.js .ch{opacity:0;animation:drop .7s var(--d) cubic-bezier(.2,1.6,.4,1) forwards}
+.js .pop{opacity:0;animation:up .7s var(--d) ease-out forwards}
+@keyframes drop{from{opacity:0;transform:translateY(-90px) rotate(-14deg) scale(1.4)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.cue{margin-top:52px;font-size:.8rem;letter-spacing:.2em;color:var(--muted)}
+.cue i{display:block;width:14px;height:14px;margin:10px auto;border-right:3px solid;border-bottom:3px solid;transform:rotate(45deg);animation:bob 1.3s infinite}
+@keyframes bob{50%{translate:0 10px}}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(48px);transition:opacity .7s var(--d,0ms) ease,transform .8s var(--d,0ms) cubic-bezier(.2,1.2,.3,1)}
+.js .rv.left{transform:translateX(-70px)}
+.js .rv.right{transform:translateX(70px)}
+.js .rv.zoom{transform:scale(.4)}
+.js .rv.flip{transform:perspective(700px) rotateX(-85deg) translateY(30px);transform-origin:top}
+.js .rv.rise{transform:translateY(160px)}
+.js .rv.in{opacity:1;transform:none}
+.js .giant.rv.in{animation:shine 3s 1.2s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+
+/* cubes / crowd */
+.cubes{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;width:min(100%,440px);margin:36px auto 0}
+.cubes i,.crowd i{aspect-ratio:1;display:block;border-radius:3px;background:hsl(var(--c) 45% 55%);box-shadow:inset -4px -4px 0 rgba(0,0,0,.3),inset 3px 3px 0 rgba(255,255,255,.25)}
+.js .cubes i{animation:vanish 3.6s var(--d) ease-in-out infinite;animation-play-state:paused}
+.js .cubes.build i{animation-name:place}
+.js .in-view .cubes i{animation-play-state:running}
+@keyframes vanish{0%,45%{opacity:1;transform:none}60%,80%{opacity:0;transform:translateY(26px) rotate(40deg) scale(.3)}100%{opacity:1;transform:none}}
+@keyframes place{0%{opacity:0;transform:translateY(-40px)}20%,85%{opacity:1;transform:none}100%{opacity:0}}
+.crowd{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:520px;margin:34px auto 0}
+.crowd i{width:30px;position:relative}
+.crowd i::after{content:"";position:absolute;left:7px;top:10px;width:5px;height:5px;background:#10142a;box-shadow:11px 0 #10142a}
+.js .crowd i{opacity:0;transform:scale(0) translateY(30px)}
+.js .in-view .crowd i{animation:join .5s var(--d) cubic-bezier(.2,1.8,.4,1) forwards}
+@keyframes join{to{opacity:1;transform:none}}
+
+/* bars */
+.hbars{display:grid;gap:14px;text-align:left}
+.hbars li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;column-gap:10px;align-items:end}
+.rank{font-weight:900;color:#ffd66b}
+.name{font-weight:700;overflow-wrap:anywhere}
+.val{font-variant-numeric:tabular-nums}
+.track{grid-column:2/4;height:12px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}
+.fill{display:block;height:100%;width:calc(var(--w)*100%);background:var(--c);border-radius:6px;transform-origin:left;box-shadow:inset 0 3px 0 rgba(255,255,255,.3)}
+.js .fill{transform:scaleX(0);transition:transform 1.4s .25s cubic-bezier(.2,.8,.2,1)}
+.js .in .fill{transform:none}
+
+/* podium */
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;margin-bottom:44px}
+.step b{display:block;overflow-wrap:anywhere;line-height:1.4}
+.step>span{font-size:.9rem;color:var(--muted)}
+.block{margin-top:10px;font-size:2.6rem;font-weight:900;display:grid;place-items:center;border-radius:10px 10px 0 0;color:#2b1d00;box-shadow:inset -8px -8px 0 rgba(0,0,0,.18),inset 6px 6px 0 rgba(255,255,255,.35)}
+.p1 .block{height:210px;background:#ffcf3f}.p2 .block{height:150px;background:#cfd8e6}.p3 .block{height:105px;background:#d99a62}
+.p1 b{font-size:1.2rem}
+.js .p1.in .block{animation:glow 2s 1.6s infinite}
+@keyframes glow{50%{filter:brightness(1.25) drop-shadow(0 0 22px #ffcf3f)}}
+
+/* cards */
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ore{text-align:center}
+.ore>span,.ore b,.ore em,.award b,.award em,.award small,.award .tag{display:block;font-style:normal}
+.ore b{overflow-wrap:anywhere}
+.ore em{font-size:1.5rem;font-weight:900;color:var(--c)}
+.gem{display:block;width:34px;height:34px;margin:6px auto 16px;background:var(--c);transform:rotate(45deg);border-radius:4px;box-shadow:inset -8px -8px 0 rgba(0,0,0,.25),0 0 24px var(--c)}
+.js .ore.in .gem{animation:spin 3.5s 1s ease-in-out infinite}
+@keyframes spin{50%{transform:rotate(225deg) scale(1.18)}}
+.stack{display:grid;gap:18px}
+.award{text-align:center}
+.tag{color:#ffd66b;font-weight:800}
+.award b{font-size:1.6rem;overflow-wrap:anywhere}
+.award em{font-size:clamp(2rem,8vw,3.4rem);font-weight:900;line-height:1.3}
+.award small{color:var(--muted)}
+
+/* trail */
+.trail{position:relative;height:60px;margin-top:40px}
+.trail i{position:absolute;left:0;right:0;top:29px;border-top:3px dashed rgba(255,255,255,.35)}
+.trail b{position:absolute;top:18px;left:0;width:24px;height:24px;border-radius:4px;background:#c99bff;box-shadow:0 0 24px #c99bff}
+.js .trail.in b{animation:travel 3.2s .4s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes travel{from{left:0;rotate:0deg}80%,to{left:calc(100% - 24px);rotate:720deg}}
+
+/* charts */
+.chart{display:flex;align-items:flex-end;gap:8px;height:300px}
+.chart.thin{gap:3px}
+.col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:.75rem}
+.col em{font-style:normal;white-space:nowrap;font-size:.7rem}
+.col i{display:block;width:100%;height:calc(var(--h)*(100% - 48px));border-radius:5px 5px 0 0;background:linear-gradient(#ffd66b,#ff6b9a);transform-origin:bottom}
+.col span{height:1.6em;white-space:nowrap}
+.js .col i{transform:scaleY(0);transition:transform 1s var(--d) cubic-bezier(.2,1.4,.4,1)}
+.js .col em{opacity:0;transition:opacity .4s calc(var(--d) + .7s)}
+.js .chart.in i{transform:none}.js .chart.in em{opacity:1}
+.timeline{margin-top:48px;display:grid;gap:14px;position:relative}
+.timeline li{width:calc(50% - 16px);background:rgba(255,255,255,.08);border-radius:14px;padding:12px 16px}
+.timeline li.right{margin-left:auto}
+.timeline b{display:block;font-size:1.25rem;color:#ffd66b}
+.timeline li>span{display:block;font-size:.9rem;overflow-wrap:anywhere}
+.timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;background:linear-gradient(#ffd66b,transparent)}
+
+/* end */
+.thanks{font-size:clamp(2.8rem,13vw,7rem)}
+.fine{margin:56px auto 0;max-width:620px;text-align:left;font-size:.8rem;color:var(--muted)}
+.fine li::before{content:"・"}
+button{margin-top:32px;font:inherit;font-weight:800;border:0;border-radius:99px;padding:12px 30px;background:#ffd66b;color:#2b1d00;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#confetti i{position:fixed;top:-16px;width:10px;height:10px;pointer-events:none;animation:fall var(--t) var(--d) linear forwards}
+@keyframes fall{to{transform:translate(var(--x),110vh) rotate(720deg)}}
+
+@media(max-width:600px){
+ .scene{padding:72px 0}
+ .grid3{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card{padding:14px}
+ .chart{gap:4px}
+ .col em{writing-mode:vertical-rl;font-size:.65rem}
+ .col i{height:calc(var(--h)*(100% - 74px))}
+ .ore b{font-size:.82rem}
+ .step b{font-size:.85rem}.p1 b{font-size:.95rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="bar" aria-hidden="true"></div>
+<div id="confetti" aria-hidden="true"></div>
+<header class="hero" data-hue="232">
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="wrap center">
+<p class="kicker pop" style="--d:100ms">YEAR IN REVIEW 2026</p>
+<h1 aria-label="建国鯖 2026年まとめ"><span class="ch" aria-hidden="true" style="--d:250ms">建</span><span class="ch" aria-hidden="true" style="--d:340ms">国</span><span class="ch" aria-hidden="true" style="--d:430ms">鯖</span><br><span class="ch" aria-hidden="true" style="--d:600ms">2</span><span class="ch" aria-hidden="true" style="--d:670ms">0</span><span class="ch" aria-hidden="true" style="--d:740ms">2</span><span class="ch" aria-hidden="true" style="--d:810ms">6</span><span class="ch" aria-hidden="true" style="--d:880ms">年</span><span class="ch" aria-hidden="true" style="--d:950ms">ま</span><span class="ch" aria-hidden="true" style="--d:1020ms">と</span><span class="ch" aria-hidden="true" style="--d:1090ms">め</span></h1>
+<p class="lead pop" style="--d:1300ms">掘って、建てて、集まった一年を数字で振り返ります。</p>
+<p class="range pop" style="--d:1500ms">2026/3/1 〜 12/18</p>
+<div class="cue pop" style="--d:1900ms">スクロール<i></i></div>
+</div></header>
+<main><section class="scene full center" id="broken" data-hue="150"><div class="wrap"><p class="kicker rv">この一年で壊したブロック</p><p class="giant rv zoom"><span class="count" data-to="7189911">7,189,911</span><small>個</small></p><p class="lead rv">石を掘り、山を崩し、地下を広げました。</p><div class="cubes" data-n="60" aria-hidden="true"></div></div></section><section class="scene " id="kinds" data-hue="28"><div class="wrap"><p class="kicker rv">いちばん壊されたブロック</p><h2 class="rv">石が圧倒的</h2><ol class="hbars"><li class="rv left" style="--d:0ms"><span class="rank">1</span><span class="name">石</span><span class="val"><span class="count" data-to="1885802">1,885,802</span></span><i class="track"><i class="fill" style="--w:1.000;--c:#9aa3ad"></i></i></li><li class="rv left" style="--d:70ms"><span class="rank">2</span><span class="name">ネザーラック</span><span class="val"><span class="count" data-to="773729">773,729</span></span><i class="track"><i class="fill" style="--w:0.410;--c:#b5483f"></i></i></li><li class="rv left" style="--d:140ms"><span class="rank">3</span><span class="name">深層岩</span><span class="val"><span class="count" data-to="615642">615,642</span></span><i class="track"><i class="fill" style="--w:0.326;--c:#5d6170"></i></i></li><li class="rv left" style="--d:210ms"><span class="rank">4</span><span class="name">石炭鉱石</span><span class="val"><span class="count" data-to="333421">333,421</span></span><i class="track"><i class="fill" style="--w:0.177;--c:#2f333a"></i></i></li><li class="rv left" style="--d:280ms"><span class="rank">5</span><span class="name">土</span><span class="val"><span class="count" data-to="327006">327,006</span></span><i class="track"><i class="fill" style="--w:0.173;--c:#9a6b43"></i></i></li><li class="rv left" style="--d:350ms"><span class="rank">6</span><span class="name">草ブロック</span><span class="val"><span class="count" data-to="298384">298,384</span></span><i class="track"><i class="fill" style="--w:0.158;--c:#5fae4a"></i></i></li></ol></div></section><section class="scene full center" id="placed" data-hue="196"><div class="wrap"><p class="kicker rv">ブロックを置いた回数</p><p class="giant rv zoom"><span class="count" data-to="3688450">3,688,450</span><small>回</small></p><p class="lead rv">壊すだけじゃない。丸石のハーフブロックが一番置かれました。</p><div class="cubes build" data-n="48" aria-hidden="true"></div></div></section><section class="scene full center" id="people" data-hue="265"><div class="wrap"><p class="kicker rv">参加して何かした人</p><p class="giant rv zoom"><span class="count" data-to="887">887</span><small>人</small></p><p class="lead rv">11月だけで293人が訪れました。</p></div></section><section class="scene full center" id="peak" data-hue="330"><div class="wrap"><p class="kicker rv">最高同接（11/27 16:51）</p><p class="giant rv zoom"><span class="count" data-to="26">26</span><small>人</small></p><p class="lead rv">同じ瞬間に、これだけの人がいました。</p><div class="crowd" data-n="26" aria-hidden="true"></div></div></section><section class="scene full center" id="day" data-hue="12"><div class="wrap"><p class="kicker rv">1日に来た人の最多（11/29）</p><p class="giant rv zoom"><span class="count" data-to="73">73</span><small>人</small></p><p class="lead rv">一番にぎわった日です。</p></div></section><section class="scene center" id="miners" data-hue="45"><div class="wrap"><p class="kicker rv">いちばんブロックを掘った人</p><h2 class="rv">掘削王ランキング</h2><div class="podium"><div class="step p2 rv rise" style="--d:450ms"><b class="name">YEDO2446</b><span><span class="count" data-to="352203">352,203</span>個</span><div class="block">2</div></div><div class="step p1 rv rise" style="--d:900ms"><b class="name">mimiyarou</b><span><span class="count" data-to="358424">358,424</span>個</span><div class="block">1</div></div><div class="step p3 rv rise" style="--d:100ms"><b class="name">Arctic foxs1341</b><span><span class="count" data-to="284639">284,639</span>個</span><div class="block">3</div></div></div><ol class="hbars"><li class="rv left" style="--d:0ms"><span class="rank">4</span><span class="name">Midorigyunyu</span><span class="val"><span class="count" data-to="277451">277,451</span></span><i class="track"><i class="fill" style="--w:1.000;--c:#f4b740"></i></i></li><li class="rv left" style="--d:70ms"><span class="rank">5</span><span class="name">mikangawakaran</span><span class="val"><span class="count" data-to="249928">249,928</span></span><i class="track"><i class="fill" style="--w:0.901;--c:#f4b740"></i></i></li><li class="rv left" style="--d:140ms"><span class="rank">6</span><span class="name">EXOKOMEKUE</span><span class="val"><span class="count" data-to="186854">186,854</span></span><i class="track"><i class="fill" style="--w:0.673;--c:#f4b740"></i></i></li><li class="rv left" style="--d:210ms"><span class="rank">7</span><span class="name">CausableBroom37</span><span class="val"><span class="count" data-to="177871">177,871</span></span><i class="track"><i class="fill" style="--w:0.641;--c:#f4b740"></i></i></li><li class="rv left" style="--d:280ms"><span class="rank">8</span><span class="name">usatandayoo</span><span class="val"><span class="count" data-to="148839">148,839</span></span><i class="track"><i class="fill" style="--w:0.536;--c:#f4b740"></i></i></li><li class="rv left" style="--d:350ms"><span class="rank">9</span><span class="name">BeetleYuki51415</span><span class="val"><span class="count" data-to="146391">146,391</span></span><i class="track"><i class="fill" style="--w:0.528;--c:#f4b740"></i></i></li><li class="rv left" style="--d:420ms"><span class="rank">10</span><span class="name">Retara102</span><span class="val"><span class="count" data-to="143134">143,134</span></span><i class="track"><i class="fill" style="--w:0.516;--c:#f4b740"></i></i></li></ol></div></section><section class="scene " id="ores" data-hue="188"><div class="wrap"><p class="kicker rv">掘った数 − 置いた数</p><h2 class="rv">鉱石王</h2><ul class="grid3"><li class="card ore rv flip" style="--d:0ms;--c:#4fe0e6"><i class="gem" aria-hidden="true"></i><span>ダイヤ王</span><b>mikandakewakaru</b><em><span class="count" data-to="2523">2,523</span>個</em></li><li class="card ore rv flip" style="--d:120ms;--c:#a9745c"><i class="gem" aria-hidden="true"></i><span>古代の残骸王</span><b>Bluehagatg12</b><em><span class="count" data-to="185">185</span>個</em></li><li class="card ore rv flip" style="--d:240ms;--c:#e0b79a"><i class="gem" aria-hidden="true"></i><span>鉄王</span><b>YEDO2446</b><em><span class="count" data-to="12004">12,004</span>個</em></li><li class="card ore rv flip" style="--d:0ms;--c:#6b7280"><i class="gem" aria-hidden="true"></i><span>石炭王</span><b>YEDO2446</b><em><span class="count" data-to="47309">47,309</span>個</em></li><li class="card ore rv flip" style="--d:120ms;--c:#ffd83d"><i class="gem" aria-hidden="true"></i><span>金王</span><b>mikangawakaran</b><em><span class="count" data-to="1471">1,471</span>個</em></li><li class="card ore rv flip" style="--d:240ms;--c:#35d777"><i class="gem" aria-hidden="true"></i><span>エメラルド王</span><b>mikandakewakaru</b><em><span class="count" data-to="2230">2,230</span>個</em></li><li class="card ore rv flip" style="--d:0ms;--c:#4d74e8"><i class="gem" aria-hidden="true"></i><span>ラピス王</span><b>mikangawakaran</b><em><span class="count" data-to="705">705</span>個</em></li><li class="card ore rv flip" style="--d:120ms;--c:#ff4b45"><i class="gem" aria-hidden="true"></i><span>レッドストーン王</span><b>mikangawakaran</b><em><span class="count" data-to="919">919</span>個</em></li><li class="card ore rv flip" style="--d:240ms;--c:#e8835a"><i class="gem" aria-hidden="true"></i><span>銅王</span><b>mimiyarou</b><em><span class="count" data-to="13187">13,187</span>個</em></li></ul><p class="note rv">全員の合計はダイヤ約1.9万個、古代の残骸約3,200個でした。</p></div></section><section class="scene " id="awards" data-hue="292"><div class="wrap"><p class="kicker rv">がんばった人たち</p><h2 class="rv">部門賞</h2><ul class="stack"><li class="card award rv left"><span class="tag">皆勤賞</span><b>Retara102</b><em><span class="count" data-to="203">203</span>日</em><small>ログインした日数</small></li><li class="card award rv right"><span class="tag">職人賞</span><b>mimiyarou</b><em>約<span class="count" data-to="275">275</span>時間</em><small>ブロックを触っていた時間</small></li><li class="card award rv left"><span class="tag">常駐賞</span><b>CausableBroom37</b><em>約<span class="count" data-to="200">200</span>時間</em><small>11/11からの滞在時間（放置含む）</small></li><li class="card award rv right"><span class="tag">爆掘り賞</span><b>Yuuya6807</b><em><span class="count" data-to="34192">34,192</span>個</em><small>8/17の1日で掘った数</small></li><li class="card award rv left"><span class="tag">建築賞</span><b>mikandakewakaru</b><em><span class="count" data-to="127284">127,284</span>回</em><small>ブロックを置いた回数</small></li></ul><p class="note rv">置いた数は、同じ場所への置き直しが大量だった1名（約67万回・約1.4万か所）を順位から外しています。</p></div></section><section class="scene full center" id="far" data-hue="258"><div class="wrap"><p class="kicker rv">一番遠くまで行った人（11/11以降）</p><h2 class="rv">Hiroooooooootoo</h2><p class="lead rv">エンドで、原点から</p><p class="giant mid rv zoom"><span class="count" data-to="235543">235,543</span><small>ブロック</small></p><div class="trail rv" aria-hidden="true"><i></i><b></b></div></div></section><section class="scene " id="months" data-hue="214"><div class="wrap"><p class="kicker rv">月ごとの移り変わり</p><h2 class="rv">11月に大爆発</h2><div class="chart rv" role="img" aria-label="月ごとの壊したブロック数。最多は11月の約174万個"><div class="col" style="--h:0.263;--d:0ms"><em>46万</em><i></i><span>3</span></div><div class="col" style="--h:0.191;--d:90ms"><em>33万</em><i></i><span>4</span></div><div class="col" style="--h:0.305;--d:180ms"><em>53万</em><i></i><span>5</span></div><div class="col" style="--h:0.141;--d:270ms"><em>25万</em><i></i><span>6※</span></div><div class="col" style="--h:0.157;--d:360ms"><em>27万</em><i></i><span>7※</span></div><div class="col" style="--h:0.427;--d:450ms"><em>74万</em><i></i><span>8</span></div><div class="col" style="--h:0.602;--d:540ms"><em>105万</em><i></i><span>9</span></div><div class="col" style="--h:0.605;--d:630ms"><em>105万</em><i></i><span>10</span></div><div class="col" style="--h:1.000;--d:720ms"><em>174万</em><i></i><span>11</span></div><div class="col" style="--h:0.442;--d:810ms"><em>77万</em><i></i><span>12</span></div></div><p class="note rv">壊したブロック数（月）。※6/19〜7/11は記録がありません。</p><ol class="timeline"><li class="rv left"><b>3月</b><span>来た人 <span class="count" data-to="155">155</span>人</span><span>掘った数1位　mimiyarou</span></li><li class="rv right"><b>4月</b><span>来た人 <span class="count" data-to="109">109</span>人</span><span>掘った数1位　EXOKOMEKUE</span></li><li class="rv left"><b>5月</b><span>来た人 <span class="count" data-to="94">94</span>人</span><span>掘った数1位　Midorigyunyu</span></li><li class="rv right"><b>6月※</b><span>来た人 <span class="count" data-to="78">78</span>人</span><span>掘った数1位　Arctic foxs1341</span></li><li class="rv left"><b>7月※</b><span>来た人 <span class="count" data-to="82">82</span>人</span><span>掘った数1位　mikangawakaran</span></li><li class="rv right"><b>8月</b><span>来た人 <span class="count" data-to="151">151</span>人</span><span>掘った数1位　mikangawakaran</span></li><li class="rv left"><b>9月</b><span>来た人 <span class="count" data-to="125">125</span>人</span><span>掘った数1位　harameet01</span></li><li class="rv right"><b>10月</b><span>来た人 <span class="count" data-to="176">176</span>人</span><span>掘った数1位　usatandayoo</span></li><li class="rv left"><b>11月</b><span>来た人 <span class="count" data-to="293">293</span>人</span><span>掘った数1位　garimimusu6</span></li><li class="rv right"><b>12月</b><span>来た人 <span class="count" data-to="180">180</span>人</span><span>掘った数1位　YEDO2446</span></li></ol></div></section><section class="scene " id="hours" data-hue="18"><div class="wrap"><p class="kicker rv">にぎやかな時間帯</p><h2 class="rv">夕方から夜が本番</h2><div class="chart thin rv" role="img" aria-label="時間帯ごとのブロック操作の数。17時と19時が多い"><div class="col" style="--h:0.349;--d:0ms"><i></i><span>0</span></div><div class="col" style="--h:0.288;--d:35ms"><i></i><span></span></div><div class="col" style="--h:0.245;--d:70ms"><i></i><span></span></div><div class="col" style="--h:0.270;--d:105ms"><i></i><span>3</span></div><div class="col" style="--h:0.048;--d:140ms"><i></i><span></span></div><div class="col" style="--h:0.045;--d:175ms"><i></i><span></span></div><div class="col" style="--h:0.164;--d:210ms"><i></i><span>6</span></div><div class="col" style="--h:0.215;--d:245ms"><i></i><span></span></div><div class="col" style="--h:0.249;--d:280ms"><i></i><span></span></div><div class="col" style="--h:0.277;--d:315ms"><i></i><span>9</span></div><div class="col" style="--h:0.353;--d:350ms"><i></i><span></span></div><div class="col" style="--h:0.458;--d:385ms"><i></i><span></span></div><div class="col" style="--h:0.282;--d:420ms"><i></i><span>12</span></div><div class="col" style="--h:0.457;--d:455ms"><i></i><span></span></div><div class="col" style="--h:0.528;--d:490ms"><i></i><span></span></div><div class="col" style="--h:0.711;--d:525ms"><i></i><span>15</span></div><div class="col" style="--h:0.870;--d:560ms"><i></i><span></span></div><div class="col" style="--h:0.970;--d:595ms"><i></i><span></span></div><div class="col" style="--h:0.757;--d:630ms"><i></i><span>18</span></div><div class="col" style="--h:1.000;--d:665ms"><i></i><span></span></div><div class="col" style="--h:0.877;--d:700ms"><i></i><span></span></div><div class="col" style="--h:0.788;--d:735ms"><i></i><span>21</span></div><div class="col" style="--h:0.686;--d:770ms"><i></i><span></span></div><div class="col" style="--h:0.558;--d:805ms"><i></i><span></span></div></div><p class="note rv">時間帯（時）ごとのブロック操作の数。17時台と19時台が特に多くなりました。</p></div></section><section class="scene full center" id="end" data-hue="232"><div class="wrap"><h2 class="rv zoom thanks">今年も<br>ありがとう</h2><p class="lead rv">来年も建国鯖で会いましょう。</p><ul class="fine rv"><li>ブロックの記録は3/1〜12/18。1・2月、3/8、6/19〜7/11はありません。</li><li>同接の正確な記録は11/3からです。</li><li>11/11より前の「壊した数」には、保護で止められた破壊も含みます。</li><li>範囲破壊や爆発で消えた分は、個人の数に入らないことがあります（未確認）。</li></ul><button type="button" id="again" class="rv">もう一度見る</button></div></section></main>
+<script>
+(() => {
+const root = document.documentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduce || !('IntersectionObserver' in window)) return;
+root.classList.add('js');
+
+document.querySelectorAll('.cubes,.crowd').forEach(box => {
+  const n = +box.dataset.n, crowd = box.classList.contains('crowd');
+  for (let i = 0; i < n; i++) {
+    const e = document.createElement('i');
+    e.style.setProperty('--c', crowd ? (i * 47) % 360 : [210, 25, 110, 45][(i * 7) % 4]);
+    e.style.setProperty('--d', (crowd ? i * 80 : ((i * 37) % n) * 60) + 'ms');
+    box.appendChild(e);
+  }
+});
+
+function count(el) {
+  const to = +el.dataset.to, dur = 1800;
+  let start;
+  const step = t => {
+    start ??= t;
+    const p = Math.min(1, (t - start) / dur);
+    el.textContent = Math.round(to * (1 - Math.pow(1 - p, 4))).toLocaleString('en-US');
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+const reveal = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('.count').forEach(count);
+  reveal.unobserve(e.target);
+}), { threshold: 0.15 });
+document.querySelectorAll('.rv').forEach(e => reveal.observe(e));
+
+// 画面の中央にある場面の色に背景を寄せる
+const tone = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  root.style.setProperty('--hue', e.target.dataset.hue);
+  e.target.classList.add('in-view');
+}), { rootMargin: '-45% 0px -45% 0px' });
+document.querySelectorAll('[data-hue]').forEach(e => tone.observe(e));
+
+const bar = document.getElementById('bar');
+const progress = () => bar.style.transform = `scaleX(${scrollY / Math.max(1, root.scrollHeight - innerHeight)})`;
+addEventListener('scroll', progress, { passive: true });
+progress();
+
+// 表紙に降るブロック
+const cv = document.getElementById('rain'), g = cv.getContext('2d');
+const colors = ['#8b929c', '#8a5a37', '#5fae4a', '#4fe0e6', '#ffcf3f', '#b5483f'];
+let W, H, drops, visible = true;
+const make = y => ({ x: Math.random() * W, y, s: 8 + Math.random() * 20, v: .3 + Math.random() * 1.1, r: Math.random() * 6, c: colors[Math.random() * colors.length | 0] });
+const size = () => { W = cv.width = cv.offsetWidth; H = cv.height = cv.offsetHeight; drops = Array.from({ length: Math.min(60, W / 16 | 0) }, () => make(Math.random() * H)); };
+size(); addEventListener('resize', size);
+new IntersectionObserver(es => visible = es[0].isIntersecting).observe(cv);
+(function draw() {
+  if (visible) {
+    g.clearRect(0, 0, W, H);
+    for (const d of drops) {
+      d.y += d.v; d.r += d.v / 90;
+      if (d.y > H + 30) Object.assign(d, make(-30));
+      g.save(); g.translate(d.x, d.y); g.rotate(d.r); g.globalAlpha = .15 + d.s / 60;
+      g.fillStyle = d.c; g.fillRect(-d.s / 2, -d.s / 2, d.s, d.s);
+      g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(-d.s / 2, d.s / 4, d.s, d.s / 4);
+      g.restore();
+    }
+  }
+  requestAnimationFrame(draw);
+})();
+
+// 最後の紙吹雪
+const party = () => {
+  const box = document.getElementById('confetti');
+  box.textContent = '';
+  for (let i = 0; i < 90; i++) {
+    const e = document.createElement('i');
+    e.style.cssText = `left:${Math.random() * 100}vw;background:${colors[i % colors.length]};--t:${2.2 + Math.random() * 2}s;--d:${Math.random() * 1.2}s;--x:${Math.random() * 160 - 80}px`;
+    box.appendChild(e);
+  }
+  setTimeout(() => box.textContent = '', 5600);
+};
+const fin = new IntersectionObserver(es => { if (es[0].isIntersecting) { party(); fin.disconnect(); } }, { threshold: .4 });
+fin.observe(document.getElementById('end'));
+document.getElementById('again').addEventListener('click', () => scrollTo({ top: 0 }));
+})();
+</script>
+</body>
+</html>
