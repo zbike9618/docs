@@ -34,6 +34,9 @@ const section = computed(() => {
   if (path.startsWith('/form')) {
     return { label: 'COMMUNITY', text: 'プレイヤーとともにつくる建国鯖' }
   }
+  if (path.startsWith('/support')) {
+    return { label: 'SUPPORT DESK', text: 'バグ報告・要望・通報・異議を、運営に直接届ける窓口' }
+  }
   if (path.startsWith('/vote')) {
     return { label: 'COMMUNITY VOTE', text: 'みんなの一票で、建国鯖のこれからを決める' }
   }

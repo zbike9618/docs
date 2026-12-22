@@ -203,7 +203,8 @@ export default defineConfig({
           { text: '不具合情報', link: '/report/status' },
           { text: '処罰履歴', link: '/banlist/' }
         ]
-      }
+      },
+      { text: '問い合わせ', link: '/support' }
     ],
     // wiki のページだけ左に目次を出す
     sidebar: {

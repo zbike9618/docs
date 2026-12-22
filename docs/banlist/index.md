@@ -19,5 +19,5 @@ import PunishmentList from '../components/PunishmentList.vue'
 
 ::: info 補足
 - 解除予定日時はシステムの都合上、数分程度の誤差が生じる場合があります。
-- 異議申し立てはディスコードサーバー[こちら](https://discord.gg/2Cx8Xm4ws6)のチケットより受け付けています。
+- 異議は[問い合わせページ](/support?kind=appeal)から送れます。BAN されていても、Discord に入っていなくても使えます。
 :::
