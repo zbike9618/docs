@@ -61,6 +61,7 @@ onUnmounted(() => heroObserver?.disconnect())
             <span>対応機種</span>
             <b>SWITCH</b><b>SMARTPHONE</b><b>PS / XBOX</b><b>WINDOWS</b>
           </div>
+          <a class="k-hero-support" :href="withBase('/support')">バグ報告・お問い合わせはこちら <span aria-hidden="true">→</span></a>
         </div>
 
         <div class="k-emblem-wrap">
@@ -133,7 +134,7 @@ onUnmounted(() => heroObserver?.disconnect())
       </div>
     </section>
 
-    <!-- Discord・YouTube への案内（参加方法のすぐ下） -->
+    <!-- Discord・YouTube・お問い合わせへの案内（参加方法のすぐ下） -->
     <CommunitySection />
 
     <section class="k-world">

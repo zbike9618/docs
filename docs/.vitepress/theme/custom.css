@@ -53,6 +53,7 @@ html { scroll-behavior: smooth; }
 .k-button-primary { color: white !important; background: var(--k-pink); box-shadow: 0 12px 30px rgba(230,86,124,.24); }
 .k-button-primary:hover { background: #f06489; transform: translateY(-2px); }
 .k-button-ghost { color: white !important; border-color: rgba(255,255,255,.22); background: rgba(255,255,255,.04); }
+.k-hero-support { display: inline-block; margin-top: 18px; padding: 6px 0; color: inherit !important; font-size: 14px; font-weight: 700; text-decoration: underline !important; text-underline-offset: 4px; }
 .k-button-ghost:hover { border-color: rgba(255,255,255,.55); background: rgba(255,255,255,.08); }
 .k-platforms { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 40px; color: #728096; font-size: 10px; letter-spacing: .08em; }
 .k-platforms span { margin-right: 6px; color: #96a1b2; }
@@ -541,6 +542,14 @@ html:not(.dark) .k-doc-banner p { color: #5d6675; }
 
 /* ナビのサイト名を「建国鯖」に縮める。長いサイト名（約460px）のままだと、768〜959px は横にはみ出し、
    960〜1040px 付近は右端のメニューが切れる。フォント差（Mac/iPad）も見込んで 1200px 未満は縮める（検索向けの <title> はそのまま） */
+/* 768〜1023px はナビの項目が入りきらず、ページごと横にはみ出すので詰める */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .VPNavBarMenuLink.VPNavBarMenuLink { padding: 0 5px; font-size: 13px; }
+  .VPNavBarMenuGroup.VPNavBarMenuGroup .button { padding: 0 5px; }
+  .VPNavBarMenuGroup.VPNavBarMenuGroup .text { font-size: 13px; }
+  .VPNavBarTitle .title span { display: none; }
+}
+
 @media (max-width: 1199px) {
   .VPNavBarTitle { min-width: 0; }
   .VPNavBarTitle .title { min-width: 0; max-width: 100%; }
