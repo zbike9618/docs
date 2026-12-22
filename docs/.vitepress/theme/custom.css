@@ -268,6 +268,7 @@ html { scroll-behavior: smooth; }
 .VPNavBarSocialLinks .VPSocialLink { color: #c8d0dc !important; }
 .VPNavBarMenuLink:hover,
 .VPNavBarMenuLink.active,
+.VPNavBarMenuGroup.active .text,
 .VPNavBarMenuGroup:hover .text { color: #f07596 !important; }
 .VPNavBarMenuLink.active { position: relative; }
 .VPNavBarMenuLink.active::after { content: ""; position: absolute; right: 0; bottom: 9px; left: 0; height: 1px; background: #e6567c; }
@@ -420,6 +421,7 @@ html:not(.dark) .VPNavBarMenuGroup .text,
 html:not(.dark) .VPNavBarSocialLinks .VPSocialLink { color: #505a69 !important; }
 html:not(.dark) .VPNavBarMenuLink:hover,
 html:not(.dark) .VPNavBarMenuLink.active,
+html:not(.dark) .VPNavBarMenuGroup.active .text,
 html:not(.dark) .VPNavBarMenuGroup:hover .text { color: #c93d62 !important; }
 html:not(.dark) .VPNavBarAppearance .VPSwitchAppearance { border-color: #d6d1c9; background: #eeebe5; }
 html:not(.dark) .VPNavBarHamburger .container span { background-color: #172033 !important; }
@@ -542,14 +544,6 @@ html:not(.dark) .k-doc-banner p { color: #5d6675; }
 
 /* ナビのサイト名を「建国鯖」に縮める。長いサイト名（約460px）のままだと、768〜959px は横にはみ出し、
    960〜1040px 付近は右端のメニューが切れる。フォント差（Mac/iPad）も見込んで 1200px 未満は縮める（検索向けの <title> はそのまま） */
-/* 768〜1023px はナビの項目が入りきらず、ページごと横にはみ出すので詰める */
-@media (min-width: 768px) and (max-width: 1023px) {
-  .VPNavBarMenuLink.VPNavBarMenuLink { padding: 0 5px; font-size: 13px; }
-  .VPNavBarMenuGroup.VPNavBarMenuGroup .button { padding: 0 5px; }
-  .VPNavBarMenuGroup.VPNavBarMenuGroup .text { font-size: 13px; }
-  .VPNavBarTitle .title span { display: none; }
-}
-
 @media (max-width: 1199px) {
   .VPNavBarTitle { min-width: 0; }
   .VPNavBarTitle .title { min-width: 0; max-width: 100%; }
