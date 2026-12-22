@@ -303,7 +303,7 @@ const formatDate = (ms) => new Date(ms).toLocaleString('ja-JP', { timeZone: 'Asi
         <form v-else @submit.prevent="sendCode(false)">
           <p class="sub">連携すると、本人からの受付だと運営に伝わり、ほかの端末でも自分の受付を見られます。</p>
           <ul class="sub">
-            <li>ゲームに入れる人：ゲーム内で <code>./link</code> と打つと、コードが出ます</li>
+            <li>ゲームに入れる人：ゲーム内で <code>/link</code> と打つと、コードが出ます</li>
             <li>BAN された人：サーバーに入ろうとすると、BAN の画面にコードが出ます</li>
           </ul>
           <div class="code-row">
