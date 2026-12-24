@@ -53,6 +53,7 @@ html { scroll-behavior: smooth; }
 .k-button-primary { color: white !important; background: var(--k-pink); box-shadow: 0 12px 30px rgba(230,86,124,.24); }
 .k-button-primary:hover { background: #f06489; transform: translateY(-2px); }
 .k-button-ghost { color: white !important; border-color: rgba(255,255,255,.22); background: rgba(255,255,255,.04); }
+.k-hero-support { display: inline-block; margin-top: 18px; padding: 6px 0; color: inherit !important; font-size: 14px; font-weight: 700; text-decoration: underline !important; text-underline-offset: 4px; }
 .k-button-ghost:hover { border-color: rgba(255,255,255,.55); background: rgba(255,255,255,.08); }
 .k-platforms { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 40px; color: #728096; font-size: 10px; letter-spacing: .08em; }
 .k-platforms span { margin-right: 6px; color: #96a1b2; }
@@ -267,6 +268,7 @@ html { scroll-behavior: smooth; }
 .VPNavBarSocialLinks .VPSocialLink { color: #c8d0dc !important; }
 .VPNavBarMenuLink:hover,
 .VPNavBarMenuLink.active,
+.VPNavBarMenuGroup.active .text,
 .VPNavBarMenuGroup:hover .text { color: #f07596 !important; }
 .VPNavBarMenuLink.active { position: relative; }
 .VPNavBarMenuLink.active::after { content: ""; position: absolute; right: 0; bottom: 9px; left: 0; height: 1px; background: #e6567c; }
@@ -419,6 +421,7 @@ html:not(.dark) .VPNavBarMenuGroup .text,
 html:not(.dark) .VPNavBarSocialLinks .VPSocialLink { color: #505a69 !important; }
 html:not(.dark) .VPNavBarMenuLink:hover,
 html:not(.dark) .VPNavBarMenuLink.active,
+html:not(.dark) .VPNavBarMenuGroup.active .text,
 html:not(.dark) .VPNavBarMenuGroup:hover .text { color: #c93d62 !important; }
 html:not(.dark) .VPNavBarAppearance .VPSwitchAppearance { border-color: #d6d1c9; background: #eeebe5; }
 html:not(.dark) .VPNavBarHamburger .container span { background-color: #172033 !important; }

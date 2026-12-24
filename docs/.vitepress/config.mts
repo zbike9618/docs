@@ -182,28 +182,37 @@ export default defineConfig({
   themeConfig: {
     // ...（以降の設定は変更なし）
     logo: '/yuku5_icon.jpg',
+    // 上のメニューは5つまで（ホームへは左上のロゴで戻れる）。増やすときは、どれかの中に入れる
     nav: [
-      { text: 'ホーム', link: '/' },
-      { text: 'お知らせ', link: '/news' },
-      { text: 'ブログ', link: '/blog' },
-      { text: 'アップデート', link: '/update' },
-      { text: '投票', link: '/vote' },
       {
-        text: 'ガイド',
+        text: 'お知らせ',
+        activeMatch: '^/(news|update|blog)',
         items: [
-          { text: '遊び方ガイド', link: '/guide/start' },
-          { text: 'ルール', link: '/guide/rules' }
+          { text: 'お知らせ', link: '/news' },
+          { text: 'アップデート', link: '/update' },
+          { text: 'ブログ', link: '/blog' }
         ]
       },
-      { text: 'wiki', link: '/wiki/', activeMatch: '^/wiki/' },
+      {
+        text: 'ガイド',
+        activeMatch: '^/(guide|wiki)/',
+        items: [
+          { text: '遊び方ガイド', link: '/guide/start' },
+          { text: 'ルール', link: '/guide/rules' },
+          { text: 'wiki', link: '/wiki/', activeMatch: '^/wiki/' }
+        ]
+      },
       {
         text: 'サーバー状況',
+        activeMatch: '^/(players|report|banlist)',
         items: [
           { text: 'プレイヤー数', link: '/players' },
           { text: '不具合情報', link: '/report/status' },
           { text: '処罰履歴', link: '/banlist/' }
         ]
-      }
+      },
+      { text: '投票', link: '/vote' },
+      { text: '問い合わせ', link: '/support' }
     ],
     // wiki のページだけ左に目次を出す
     sidebar: {

@@ -1,5 +1,6 @@
 <script setup>
-// トップの「COMMUNITY」。参加方法のすぐ下に置き、Discord と YouTube へ大きく案内する
+// トップの「COMMUNITY」。参加方法のすぐ下に置き、Discord と YouTube、お問い合わせへ大きく案内する
+import { withBase } from 'vitepress'
 import BrandIcon from './BrandIcon.vue'
 import { DISCORD_URL, YOUTUBE_URL } from '../data/site.js'
 </script>
@@ -32,6 +33,18 @@ import { DISCORD_URL, YOUTUBE_URL } from '../data/site.js'
             <span>運営のチャンネル。マイクラのゆっくり動画や配信を公開しています。</span>
           </span>
           <span class="k-community-cta">チャンネルを見る <span aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="k-community-card is-support" :href="withBase('/support')">
+          <span class="k-community-icon">
+            <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></svg>
+          </span>
+          <span class="k-community-body">
+            <small>SUPPORT</small>
+            <strong>お問い合わせ・バグ報告</strong>
+            <span>バグ報告・要望・通報・BAN の異議を、サイトから運営に送れます。Discord に入っていなくても使えます。</span>
+          </span>
+          <span class="k-community-cta">お問い合わせを送る <span aria-hidden="true">→</span></span>
         </a>
       </div>
     </div>
@@ -76,6 +89,7 @@ import { DISCORD_URL, YOUTUBE_URL } from '../data/site.js'
 }
 .k-community-card.is-discord { --accent: var(--c-discord); }
 .k-community-card.is-youtube { --accent: var(--c-youtube); }
+.k-community-card.is-support { --accent: #b8325a; grid-column: 1 / -1; }
 .k-community-card:hover {
   transform: translateY(-3px);
   border-color: var(--accent);

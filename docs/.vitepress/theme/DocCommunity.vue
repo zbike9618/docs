@@ -1,6 +1,7 @@
 <script setup>
 // 各ページ（ガイド・お知らせ・ブログなど）の本文の下に出す、Discord と YouTube への案内
 import BrandIcon from '../../components/BrandIcon.vue'
+import { withBase } from 'vitepress'
 import { DISCORD_URL, YOUTUBE_URL } from '../../data/site.js'
 </script>
 
@@ -8,7 +9,7 @@ import { DISCORD_URL, YOUTUBE_URL } from '../../data/site.js'
   <aside class="k-doc-community" aria-label="コミュニティ">
     <div class="k-doc-community-text">
       <strong>わからないことは Discord で質問できます</strong>
-      <span>最新のお知らせも Discord に流れます。動画は YouTube で公開中。</span>
+      <span>最新のお知らせも Discord に流れます。Discord を使わない人は<a :href="withBase('/support')">問い合わせページ</a>からどうぞ。</span>
     </div>
     <div class="k-doc-community-actions">
       <a class="is-discord" :href="DISCORD_URL" target="_blank" rel="noopener">

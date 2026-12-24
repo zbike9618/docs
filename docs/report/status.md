@@ -23,21 +23,12 @@ import BugList from '../components/BugList.vue'
 *(ステータス：🔴 未解決 / 🟠 対応中 / 🟡 確認済(次回修正) / 🟢 修正済み / ⚪ 仕様)*
 
 
-## 🚨 新規バグ報告フォーム
+## 🚨 バグを報告する
 
-ゲーム内で予期せぬ動作を見つけた場合は、以下のフォームからご報告ください。
-報告された内容は自動的に運営のDiscordに通知され、迅速に確認されます。
+一覧にない不具合を見つけたら、**[問い合わせページ](/support?kind=bug)** から教えてください。Discord に入っていなくても送れます。運営からの返信も、同じページで読めます。
 
-> **[📝 バグ報告用Googleフォームを開く](https://docs.google.com/forms/d/e/1FAIpQLSeE9TciAWkxBkpSgZDsVDoqryL0rXnhtmEUaAvt9V6Sm8AYAg/viewform?usp=publish-editor)**
+次のことが書いてあると、早く直せます。
 
-<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeE9TciAWkxBkpSgZDsVDoqryL0rXnhtmEUaAvt9V6Sm8AYAg/viewform?embedded=true" width="100%" height="800" frameborder="0" marginheight="0" marginwidth="0">読み込んでいます…</iframe>
-
-### 💡 報告時のポイント
-対応をスムーズに行うため、以下の情報を詳しく書いていただけると助かります。
-1. **あなたのゲーマータグ** (必須)
-2. **不具合のカテゴリ** (建国システム / アイテム / 戦争・戦闘 / その他)
-3. **発生頻度** (毎回発生する / たまに発生する / 1回だけ発生した)
-4. **発生したときの具体的な手順**（「〇〇を持って〇〇を殴ったら〇〇になった」など）
-5. **証拠画像・動画のURL**（あれば解決が非常に早くなります！）
-
----
+1. **何をしたら、どうなったか**（「〇〇を持って〇〇を殴ったら〇〇になった」など）
+2. **どのくらい起きるか**（毎回 / ときどき / 1回だけ）
+3. **画像**（あれば。動画は URL を書いてください）
